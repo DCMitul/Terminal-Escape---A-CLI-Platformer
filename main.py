@@ -26,13 +26,55 @@ except ImportError:
 # ''')
 
 # I used the above to test the dimensions that would fit well
-# 10:3 is the current final (column:row)
-ASPECTRATIO = [10,3]
+# 10:3 is the current final as saved in the defualtconfig constant(column:row)
+
 
 def inicofig():
     if not CONFIGPATH.exists():
-        with CONFIGPATH.open("w") as f:
-            pass
+        with CONFIGPATH.open("w", encoding="utf-8") as f:
+            json.dump(DEFUALTCONFIG,f,indent=4)
+        return True
+    elif CONFIGPATH.exists():
+        return True
+    else:
+        print("There was a problem in initializing the config, please try again. If the problem persists, open an issue on github.")
+        os._exit(0)
+
+# Please dont ask me why 'hconfig', that somehow just became the name of every config reading function I've ever made
+def hconfig(action,key,value=None):
+    action, key = action.lower(), key.lower()
+    if action == 'w' and key =='all':
+        print("The 'all' key is only accepted when reading from the config.")
+        os._exit(0)
+    if inicofig():
+        if action == 'r':
+            with CONFIGPATH.open(action, encoding="utf-8") as f:
+                temp = json.load(f)
+                if key != "all":
+                    try:
+                        temp = temp[key]
+                    except KeyError:
+                        print("The key you specified was not found in the config. Key you specified -", key)
+                        print("Keys in the config -", list(temp.keys()))
+                        os._exit(0)
+                elif key == 'all':
+                    pass
+                return temp
+        elif action == 'w':
+            tempp = hconfig('r','all')
+            tempp[key] = value
+            with CONFIGPATH.open(action, encoding="utf-8") as f:
+                json.dump(tempp,f,indent=4)
+            if hconfig('r',key) == value:
+                return True
+            else:
+                print("There was an error in writing to config, please restart the program. If the error persists, open an issue on github.")
+                os._exit(0)
+                
+        else:
+            print("Unsupported action value specified,", action)
+            print("Action value must be either 'r' or 'w'.")
+            os._exit(0)
 
 
 
@@ -103,6 +145,7 @@ DEFUALTCONFIG = {
     "row": "=",
     "body": " "
 }
+inicofig()
 
 
 BORDERSIZE = getbordersize()
