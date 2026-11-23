@@ -83,33 +83,33 @@ def hconfig(action,key,value=None):
 #     if SIZE[0] < 80 or SIZE[1] < 24:
 #         print("Sorry the terminal width and/or height are too less. Try increasing the window size or decreasing the font size and try again.")
 #         os._exit(0)
-#     elif SIZE[0]/SIZE[1] == ASPECTRATIO[0]/ASPECTRATIO[1]:
+#     elif SIZE[0]/SIZE[1] == hconfig('r','aspect')[0]/hconfig('r','aspect')[1]:
 #         return(SIZE[0],SIZE[1])
 #     else:
-#         temp = ASPECTRATIO
+#         temp = hconfig('r','aspect')
 #         while True:
 #             if temp[0] <= SIZE[0] and temp[1] <= SIZE[1]:
-#                 temp = [temp[0] + ASPECTRATIO[0], temp[1]+ASPECTRATIO[1]]
+#                 temp = [temp[0] + hconfig('r','aspect')[0], temp[1]+hconfig('r','aspect')[1]]
 #                 print(temp)
 #                 continue
 #             else:
-#                 temp = [temp[0]-ASPECTRATIO[0],temp[1]-ASPECTRATIO[1]]
+#                 temp = [temp[0]-hconfig('r','aspect')[0],temp[1]-hconfig('r','aspect')[1]]
 #                 break
 #         return(temp[0],temp[1])
 
 def getbordersize():
-    if SIZE[0] < MINSIZE[0] or SIZE[1] < MINSIZE[1]:
+    if SIZE[0] < hconfig('r','min')[0] or SIZE[1] < hconfig('r','min')[1]:
         print("Sorry the terminal width and/or height are too less. Try increasing the window size or decreasing the font size and try again.")
         os._exit(0)
     else:
-        temp = ASPECTRATIO
+        temp = hconfig('r','aspect')
         while True:
             if temp[0] < SIZE[0] and temp[1] < SIZE[1]:
-                temp = [temp[0] + ASPECTRATIO[0], temp[1]+ASPECTRATIO[1]]
+                temp = [temp[0] + hconfig('r','aspect')[0], temp[1]+hconfig('r','aspect')[1]]
                 print(temp)
                 continue
             else:
-                temp = [temp[0]-ASPECTRATIO[0],temp[1]-ASPECTRATIO[1]]
+                temp = [temp[0]-hconfig('r','aspect')[0],temp[1]-hconfig('r','aspect')[1]]
                 break
         return(temp[0] + 1,temp[1] + 1)
         # print(temp[0],temp[1])
@@ -118,11 +118,13 @@ def getbordersize():
 
 
 def makeborder(n,nn):
+    border = hconfig('r','border')
+    body = hconfig('r','body')
     for i in range(1,nn+1):
         if i == 1 or i == nn:
-            print(ROWCHAR * n)
+            print(border * n)
         else:
-            print(ROWCHAR + (EMPTYCHAR * (n-2)) + ROWCHAR)
+            print(border + (body * (n-2)) + border)
 
 
 
@@ -141,15 +143,15 @@ SIZE = (term.width,term.height)
 DEFUALTCONFIG = {
     "aspect": (10,3),
     "name": "Terminal Escape",
-    "border": (80,24),
-    "row": "=",
+    "min": (80,24),
+    "border": "=",
     "body": " "
 }
 inicofig()
 
 
 BORDERSIZE = getbordersize()
-print(term.set_window_title(WINDOWNAME))
+print(term.set_window_title(hconfig('r','name')))
 
 
 makeborder(BORDERSIZE[0],BORDERSIZE[1])
