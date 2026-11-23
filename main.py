@@ -1,4 +1,6 @@
 import os
+import json
+from pathlib import Path as pth
 
 
 try:
@@ -26,6 +28,12 @@ except ImportError:
 # I used the above to test the dimensions that would fit well
 # 10:3 is the current final (column:row)
 ASPECTRATIO = [10,3]
+
+def inicofig():
+    if not CONFIGPATH.exists():
+        with CONFIGPATH.open("w") as f:
+            pass
+
 
 
 # n is the number of columns the game would use and nn is the number of rows
@@ -76,12 +84,29 @@ def makeborder(n,nn):
 
 
 
+term = blessed.Terminal()
+MAINFILE = pth(__file__).resolve().parent
+CONFIGPATH = (MAINFILE / "config.json")
+# print(MAINFILE, CONFIGPATH)
+SIZE = (term.width,term.height)
 
-SIZE = os.get_terminal_size()
-MINSIZE = (80,24)
-ROWCHAR = '='        # The charector that the boundary will use
-EMPTYCHAR = ' '      # The empty charector for the body :)
+# Below is the default config that will initialize upon first launch. Here is what the keys mean -
+# aspect is the aspect ratio the body will have(not the border)
+# name is the name of the terminal window when the script is running
+# min is the minimum window size the terminal has to be for the game to run
+# border is the charector used to make the border
+# body is the charector used to make the body
+DEFUALTCONFIG = {
+    "aspect": (10,3),
+    "name": "Terminal Escape",
+    "border": (80,24),
+    "row": "=",
+    "body": " "
+}
+
+
 BORDERSIZE = getbordersize()
+print(term.set_window_title(WINDOWNAME))
 
 
 makeborder(BORDERSIZE[0],BORDERSIZE[1])
