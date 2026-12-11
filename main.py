@@ -29,6 +29,7 @@ except ImportError:
 # 10:3 is the current final as saved in the defualtconfig constant(column:row)
 
 
+# The two functions which are responsible for managing everything about the congif file
 def inicofig():
     if not CONFIGPATH.exists():
         with CONFIGPATH.open("w", encoding="utf-8") as f:
@@ -116,7 +117,7 @@ def getbordersize():
         # temp = [temp[0]+1,temp[1]+1]
         # print(temp[0],temp[1])
 
-
+# n is the number of columns the border would use and nn is the number of rows
 def makeborder(n,nn):
     border = hconfig('r','border')
     body = hconfig('r','body')
