@@ -1,6 +1,7 @@
 import os
 import json
 from pathlib import Path as pth
+import sys
 
 
 try:
@@ -107,7 +108,7 @@ def getbordersize():
         while True:
             if temp[0] < SIZE[0] and temp[1] < SIZE[1]:
                 temp = [temp[0] + hconfig('r','aspect')[0], temp[1]+hconfig('r','aspect')[1]]
-                print(temp)
+                # print(temp)
                 continue
             else:
                 temp = [temp[0]-hconfig('r','aspect')[0],temp[1]-hconfig('r','aspect')[1]]
@@ -135,6 +136,13 @@ CONFIGPATH = (MAINFILE / "config.json")
 # print(MAINFILE, CONFIGPATH)
 SIZE = (term.width,term.height)
 
+# Escape codes (copy pasted them from somewhere on google)
+ENTER_ALT_SCREEN = "\033[?1049h"
+EXIT_ALT_SCREEN = "\033[?1049l"
+HIDE_CURSOR = "\033[?25l"
+SHOW_CURSOR = "\033[?25h"
+HOME_CURSOR = "\033[H"                # Moves the cursor to the top left corner of the screen
+
 # Below is the default config that will initialize upon first launch. Here is what the keys mean -
 # aspect is the aspect ratio the body will have(not the border)
 # name is the name of the terminal window when the script is running
@@ -150,9 +158,24 @@ DEFUALTCONFIG = {
 }
 inicofig()
 
-
 BORDERSIZE = getbordersize()
-print(term.set_window_title(hconfig('r','name')))
 
 
-makeborder(BORDERSIZE[0],BORDERSIZE[1])
+
+
+
+
+sys.stdout.write(HIDE_CURSOR + ENTER_ALT_SCREEN)
+sys.stdout.flush()
+
+try:
+    print(term.set_window_title(hconfig('r','name')))
+    makeborder(BORDERSIZE[0],BORDERSIZE[1])
+    a = int(input("hi"))
+
+finally:
+    sys.stdout.write(EXIT_ALT_SCREEN + SHOW_CURSOR)
+    sys.stdout.flush()
+
+
+
