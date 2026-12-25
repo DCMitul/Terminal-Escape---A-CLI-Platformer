@@ -2,12 +2,15 @@ import os
 import json
 from pathlib import Path as pth
 import sys
+import threading
+import time
 
 
 try:
     import blessed
 except ImportError:
     print("It seems like the required library 'blessed' is not installed. Please install it by running 'pip install blessed' and run the program again.")
+    os._exit(0)
 
 
 
@@ -30,53 +33,9 @@ except ImportError:
 # 10:3 is the current final as saved in the defualtconfig constant(column:row)
 
 
-# The two functions which are responsible for managing everything about the congif file
-def inicofig():
-    if not CONFIGPATH.exists():
-        with CONFIGPATH.open("w", encoding="utf-8") as f:
-            json.dump(DEFUALTCONFIG,f,indent=4)
-        return True
-    elif CONFIGPATH.exists():
-        return True
-    else:
-        print("There was a problem in initializing the config, please try again. If the problem persists, open an issue on github.")
-        os._exit(0)
 
-# Please dont ask me why 'hconfig', that somehow just became the name of every config reading function I've ever made
-def hconfig(action,key,value=None):
-    action, key = action.lower(), key.lower()
-    if action == 'w' and key =='all':
-        print("The 'all' key is only accepted when reading from the config.")
-        os._exit(0)
-    if inicofig():
-        if action == 'r':
-            with CONFIGPATH.open(action, encoding="utf-8") as f:
-                temp = json.load(f)
-                if key != "all":
-                    try:
-                        temp = temp[key]
-                    except KeyError:
-                        print("The key you specified was not found in the config. Key you specified -", key)
-                        print("Keys in the config -", list(temp.keys()))
-                        os._exit(0)
-                elif key == 'all':
-                    pass
-                return temp
-        elif action == 'w':
-            tempp = hconfig('r','all')
-            tempp[key] = value
-            with CONFIGPATH.open(action, encoding="utf-8") as f:
-                json.dump(tempp,f,indent=4)
-            if hconfig('r',key) == value:
-                return True
-            else:
-                print("There was an error in writing to config, please restart the program. If the error persists, open an issue on github.")
-                os._exit(0)
-                
-        else:
-            print("Unsupported action value specified,", action)
-            print("Action value must be either 'r' or 'w'.")
-            os._exit(0)
+
+
 
 
 
@@ -129,33 +88,23 @@ def makeborder(n,nn):
             print(border + (body * (n-2)) + border)
 
 
+def render():
+    pass
+
+
+
 
 term = blessed.Terminal()
-MAINFILE = pth(__file__).resolve().parent
-CONFIGPATH = (MAINFILE / "config.json")
+MAINFILE = 
+CONFIGPATH = (MAINFILE / "data/gamedata/config.json")
 # print(MAINFILE, CONFIGPATH)
 SIZE = (term.width,term.height)
 
-# Escape codes (copy pasted them from somewhere on google)
-ENTER_ALT_SCREEN = "\033[?1049h"
-EXIT_ALT_SCREEN = "\033[?1049l"
-HIDE_CURSOR = "\033[?25l"
-SHOW_CURSOR = "\033[?25h"
-HOME_CURSOR = "\033[H"                # Moves the cursor to the top left corner of the screen
 
-# Below is the default config that will initialize upon first launch. Here is what the keys mean -
-# aspect is the aspect ratio the body will have(not the border)
-# name is the name of the terminal window when the script is running
-# min is the minimum window size the terminal has to be for the game to run
-# border is the charector used to make the border
-# body is the charector used to make the body
-DEFUALTCONFIG = {
-    "aspect": (10,3),
-    "name": "Terminal Escape",
-    "min": (80,24),
-    "border": "=",
-    "body": " "
-}
+             
+
+
+
 inicofig()
 
 BORDERSIZE = getbordersize()

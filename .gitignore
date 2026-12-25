@@ -186,3 +186,4 @@ cython_debug/
 # Anything below here is added by dcmitul
 *.json
 *.db
+ideas.md
