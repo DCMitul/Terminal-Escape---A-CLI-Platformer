@@ -187,3 +187,4 @@ cython_debug/
 *.json
 *.db
 ideas.md
+run.bat

@@ -1,7 +1,7 @@
 from pathlib import Path
 import json
 
-from scripts.constants import CONFIGPATH, DEFUALTCONFIG
+from scripts.constants import CONFIGPATH, ENTER_ALT_SCREEN, EXIT_ALT_SCREEN, HOME_CURSOR, HIDE_CURSOR, SHOW_CURSOR
 
 
 
@@ -69,5 +69,26 @@ CONFIGNAME = "info.json"
 configpath = Path(CONFIGPATH / CONFIGNAME)
 
 
-
+# Below is the default config that will initialize upon first launch. Here is what the keys mean -
+# aspect is the aspect ratio the body will have(not the border)
+# name is the name of the terminal window when the script is running
+# min is the minimum window size the terminal has to be for the game to run
+# border is the charector used to make the border
+# body is the charector used to make the body
+# fps is the frame rate the game is 'supposed' to run at
+# anything lower is misc data that the game might need
+DEFUALTCONFIG = {
+    "aspect": (10,3),
+    "name": "Terminal Escape",
+    "min": (80,24),
+    "border": "=",
+    "body": " ",
+    "fps": 60,
+    "enteralt": ENTER_ALT_SCREEN,
+    "exitalt": EXIT_ALT_SCREEN,
+    "hidecursor": HIDE_CURSOR,
+    "showcursor": SHOW_CURSOR,
+    "homecursor": HOME_CURSOR,
+    "lasttermsize": ()
+}
 
