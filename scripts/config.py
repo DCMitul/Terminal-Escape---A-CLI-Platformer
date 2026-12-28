@@ -78,10 +78,11 @@ configpath = Path(CONFIGPATH / CONFIGNAME)
 # fps is the frame rate the game is 'supposed' to run at
 # anything lower is misc data that the game might need
 DEFUALTCONFIG = {
-    "aspect": (10,3),
+    "aspect": [10,3],
     "name": "Terminal Escape",
-    "min": (80,24),
-    "border": "=",
+    "min": [80,24],
+    "horizontalborder": "=",
+    "verticalborder": "|",
     "body": " ",
     "fps": 60,
     "enteralt": ENTER_ALT_SCREEN,
@@ -89,6 +90,6 @@ DEFUALTCONFIG = {
     "hidecursor": HIDE_CURSOR,
     "showcursor": SHOW_CURSOR,
     "homecursor": HOME_CURSOR,
-    "lasttermsize": ()
+    "lasttermsize": []
 }
 
