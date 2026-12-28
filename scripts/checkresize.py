@@ -26,5 +26,5 @@ def checkresize(termsize):
     if tuple(hconfig('r','lasttermsize')) == termsize:
         return True
     else:
-        print("return")
+        # print("return") 
         return getbordersize(termsize)

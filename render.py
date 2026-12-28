@@ -17,12 +17,12 @@ term = blessed.Terminal()
 
 
 def resize(size):
-    sys.stdout.write(HIDE_CURSOR + ENTER_ALT_SCREEN)
+    sys.stdout.write(HIDE_CURSOR + ENTER_ALT_SCREEN + CLEAR_SCREEN)
     sys.stdout.flush()
-    print('i ran')
+    # print('i ran')
     border = hconfig('r','border')
     body = hconfig('r','body')
-    for i in range(1,size[1]):
+    for i in range(1,size[1] + 1):
         if i == 1 or i == size[1]:
             print(border * size[0])
         else:
@@ -35,5 +35,5 @@ def resize(size):
 def mainrender():
     termsize = (term.width,term.height)
     if not checkresize(termsize) == True:
-        print('i ran')
+        # print('i ran')
         resize(termsize)

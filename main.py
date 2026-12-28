@@ -16,8 +16,7 @@ try:
     a = int(input("hi"))
 
 finally:
-    sys.stdout.write(EXIT_ALT_SCREEN + SHOW_CURSOR)
-    sys.stdout.flush()
+
 
 
 
