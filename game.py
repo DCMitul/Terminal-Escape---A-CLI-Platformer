@@ -23,7 +23,7 @@ try:
     while True:
         begin = time.perf_counter()
         
-        mainrender()
+        mainrender(0)
 
 
         finish = time.perf_counter() - begin

@@ -5,7 +5,8 @@ from scripts.config import hconfig
 def getbordersize(termsize):
     minterm = hconfig('r','min')
     if termsize[0] < minterm[0] or termsize[1] < minterm[1]:
-        raise RuntimeError("Sorry the terminal width and/or height are too less. Try increasing the window size or decreasing the font size and try again.")
+        # raise RuntimeError("Sorry the terminal width and/or height are too less. Try increasing the window size or decreasing the font size and try again.")
+        return False
     else:
         aspect = hconfig('r','aspect')
         brodersize = [aspect[0] + minterm[0], aspect[1] + minterm[1]]
